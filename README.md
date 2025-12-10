@@ -19,11 +19,12 @@ chmod +x setup-environment.sh
 ./setup-environment.sh
 ```
 
-## Expected outputs (placeholders)
-- Directory tree screenshot: `screenshots/tree-output.png` (replace with your capture).
-- Permissions listing screenshot: `screenshots/ls-output.png` (replace with your capture).
-- Full-screen run showing date/time: `screenshots/full-run.png` (replace with your capture).
+## Expected outputs 
 
+- Full-screen run showing date/time: `screenshots/full-run.png` (replace with your capture). 
+![Full-screen run showing date/time](screenshots/full-run.png)
+- A rerun showiwing the idempotency of the script and robust error handling  : `screenshots/rerun.png`
+![A rerun showiwing the idempotency of the script and robust error handling](screenshots/rerun.png)
 ## Problems faced and fixes
 - `tree` not found in Git Bash on Windows → added a check: use `tree .` when available, otherwise fall back to `find . -maxdepth 4 -print`.
 - Re-running after setting `configs/app.conf` to read-only (`444`) caused “Permission denied” → added `chmod u+w configs/app.conf 2>/dev/null || true` before rewriting so reruns succeed without breaking on `set -e`.
